@@ -1,0 +1,136 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[activeacute,spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage{fullpage}
+\usepackage{ amssymb }
+
+\title{Tarea 1 TALF}
+\author{Gabriel Toro 202204557-4}
+\date{Septiembre 2024}
+
+\begin{document}
+
+\maketitle
+
+\textbf{1er Enunciado:} Dados un alfabeto $\sum$ y un lenguaje L $\subseteq$ $\sum$*, diremos que L es exigente si satisface lo siguiente: para toda palabra w $\in$ L, ninguna de sus subpalabras propias puede estar en L. Es decir, si tomo cualquier trozo de la palabra (que no sea la palabra entera), el resultado es algo que no está en L. Por ejemplo, el lenguaje {aa, bbb, baba} es exigente, pues las posibles subpalabras de aa (o sea a), las de bbb (o sea, b y bb) y las de baba (b, a, ba, ab, bab y aba) están todas fuera de él.
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} Dé un ejemplo de algún lenguaje infinito que sea exigente. Justifique. (5 pts)
+
+Un ejemplo podria ser el lenguaje a\textsuperscript{n}b\textsuperscript{n} con n $\geqslant$ 1, ya que como n es un numero entero mayor que 1, las
+
+posibilidades de palabras son infinitas, ademas, las subpalabras generadas por el lenguaje no pertenecen
+
+a L ya que dejaria de ser de largo 2n.
+
+\vspace{0.7cm}\textbf{(b)} De las siguientes operaciones de conjuntos, algunas preservan la propiedad de ser exigente, mientras
+
+que otras no. Para cada una determine acaso lo hace; si cree que preserva la propiedad, demuéstrelo, y si
+
+cree que no, provea un contraejemplo. Las operaciones a considerar son unión, intersección, concatenación,
+
+transposición y estrella de Kleene. (20 pts)\vspace{0.4cm}
+
+Si tomamos 2 lenguajes L1 y L2 como 2 lenguajes exigentes y los relacionamos entre si con las operaciones
+
+de conjuntos, vemos lo siguente: \vspace{0.4cm}
+
+$\bullet$ Union: rapidamente podemos ver que no cumple la preservancia asi que usare un contraejemplo,
+
+L1: a\textsuperscript{n} con n $\geqslant$ 1
+
+L2: b\textsuperscript{n} con n $\geqslant$ 1
+
+la union serian por ejemplo las palabras \{a,b,aa,bb,etc\}, las cuales estan tambien en L1 $\cup$ L2 \vspace{0.4cm}
+
+$\bullet$ Interseccion: Como se intersectan los lenguajes, las subpalabras de una palabra de L1 $\cap$ L2 deben estar
+
+en ambos lenguajes (L1 y L2), y como ningun subapalbra esta en L1 ni el L2, tampoco lo esta en la 
+
+interseccion.\vspace{0.4cm}
+
+$\bullet$ Concatenacion: pasa algo parecido con la union, al ser el lenguaje concatenado, las sub palabras van a
+
+ser parte de uno de los 2 lenguajes concatenados, ejemplo, los lenguajes \{a\} y \{b\}, con concatenacion
+
+\{ab\}, y sus respectivas subpalabras \{a,b\}, que si estan en el lenguaje original.\vspace{0.4cm}
+
+$\bullet$ transposicion: la transposicion tiene una propiedad que muestra que si una subpalabra de w\textsuperscript{R} esta
+
+en L, entonces la subpalabra correspondiente en w esta en L, por lo tanto, L tambien es exigente.\vspace{0.4cm}
+
+$\bullet$ Estrella de Kleene: Si tenemos el lenguaje L = \{ a\textsuperscript{n} $|$ n $\geqslant$ 1\}, la estrella de klennee L* serian las palabras
+
+\{a,aa,aaa,aaaa,aaaaa,etc\}, donde claramente las subpalabras forman parte de L (de hecho todas xd).\vspace{0.9cm}
+
+\vspace{0.4cm}\textbf{2do Enunciado:} Para cada uno de los siguientes lenguajes, dé un ejemplo de una palabra que esté dentro del lenguaje, y un ejemplo de una palabra que no lo esté. Si cree que alguna de esas no existe (porque el lenguaje es vacío, o porque es completo), justifique eso. (15 pts)
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} \{w $\in$ \{a, b\}* : w = a\textsuperscript{n}b\textsuperscript{m}, con n menor que m menor que 2n\}
+
+Pabra que si esta: aabbb (n=2 m=3, 2 menor que 3 menor que 4)
+
+Palabra que no esta: abb (m no es menor estricto a 2n, 2 no es menor estricto a 2)
+
+\vspace{0.4cm}\textbf{(b)}\vspace{0.4cm} \{w $\in$ \{a, b\}* : $|w|_{ab}$ + $|w|_{ba}$ = $|w|_{aa}$ + $|w|_{bb}$\}
+
+Pabra que si esta: aab (1+0 = 1+0)
+
+Palabra que no esta: aba (2 $\neq$ 0)
+
+\vspace{0.4cm}\textbf{(c)}\vspace{0.4cm} El lenguaje de la expresión regular a*[(b+$\emptyset$)($\epsilon$+a)]*b*
+
+Pabra que si esta: a (con la expresion a\textsuperscript{1}[(b+$\emptyset$)($\epsilon$+a)]\textsuperscript{0}b\textsuperscript{0})
+
+Palabra que no esta: baaaaab (el lenguaje contiene palabras con b separadas por 0 o 1 a, que pueden 
+
+empezar con a's)
+
+\vspace{0.4cm}\textbf{3er Enunciado:} Escriba una expresión regular para el lenguaje formado por todas las palabras w con alfabeto {a, b, c} tales que $|w|_{ac}$ = $|w|_{ba}$ = $|w|_{cb}$ = $|w|_{ca}$ = 0\vspace{0.4cm} (15 pts)
+
+Vemos que las posibilidades de palabras con ese abecedario son de los ordenes abc, acb, bac, bca, cab
+
+o cba, las cuales todas incumplen con la restriccion menos la primera, que tiene una expresion regular:
+
+\{a*b*c*\}, pero tambien hay que contar el caso que alguno de los * pueda ser 0, asi que termina quedando
+
+la expresion: \{$\epsilon$ + a*bb*c*\}
+
+\vspace{0.4cm}\textbf{4to Enunciado:} Consideremos el alfabeto $\sum$ = \{0, 1, 2, 3\}, y el lenguaje formado por todas las palabras w $\in$ $\sum$+ que verifican lo siguiente: si el primer símbolo de la palabra es el dígito d, entonces en algún punto de la palabra debe haber dos dígitos contiguos que sumen d. Por ejemplo, 001, 123102 y 31120 cumplen la condición, pero 011, 12312 y 311020 no lo hacen. Construya un autómata finito determinista que reconozca este lenguaje. (25 pts)
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{ftalfff.jpg}
+\end{figure}
+
+\vspace{2.4cm}\textbf{5to Enunciado:} A partir del siguiente AFND+$\epsilon$,
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{falt.png}
+\end{figure}
+
+\vspace{0.4cm}\textbf{(a)} Obtenga un AFD, usando el algoritmo que vimos en clases. Identifique claramente a qué subconjunto
+
+de estados del AFND+$\epsilon$ corresponde cada estado del AFD. (15 pts)\vspace{0.4cm}
+
+\begin{figure}[h]
+\centering
+\rotatebox{90}{\includegraphics[width=0.25\linewidth]{talf.jpg}}
+\end{figure}
+
+\vspace{0.4cm}\textbf{(b)}\vspace{0.4cm} Describa el lenguaje en español que su abuelita entendería: (5 pts)
+
+\hspace{0.5cm} $\bullet$ Palabras que empiezan con 2 a, y que tienen un numero par de b \vspace{1.6cm} 
+
+\tiny profe valore que lo hice en latex y deme decimas :( pipipi
+
+
+\end{document}

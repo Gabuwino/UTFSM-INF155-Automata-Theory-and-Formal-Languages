@@ -1,0 +1,195 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[activeacute,spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage{fullpage}
+\usepackage{ amssymb }
+
+\title{Tarea 2 TALF}
+\author{Gabriel Toro 202204557-4}
+\date{Septiembre 2024}
+
+\begin{document}
+
+\maketitle
+
+\textbf{1er Enunciado:} A partir del siguiente AFND+$\epsilon$, de alfabeto \{a; b\},
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{afnd2.png}
+\end{figure}
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} Obtenga una expresión regular equivalente, u.e.a.q.v.e.c. Muestre sus pasos intermedios. (11 pts)
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.38\linewidth]{afnd2mia2.png.jpg}
+\end{figure}
+
+$\bullet$ La expresion regular es (a+ba*b)(b+a(a+b))*
+
+\vspace{0.7cm}\textbf{(b)} Obtenga un AFD, u.e.a.q.v.e.c.. Precise a qué subconjunto de estados del AFND+$\epsilon$ corresponde cada
+
+estado del AFD. (11 pts)\vspace{0.4cm}
+
+$\bullet$ Respuesta en la imagen anterior, los subconjuntos serian:\vspace{0.4cm}
+
+q0 = q0, q1
+
+q1 = q2, q3, q4
+
+q2 = q1, q3, q4
+
+q3 = q0, q1, q3, q4
+
+q4 = q1, q2, q3, q4
+
+q5 = q3, q4
+
+\vspace{0.7cm}\textbf{(c)} Minimice el AFD resultante, u.e.a.q.v.e.c. Muestre los pasos intermedios y la tabla final de palabras
+
+que distinguen los estados. (11 pts)\vspace{0.4cm}
+
+$\bullet$ Respuesta en la imagen anterior (a), la tabla muestra que todos los estados se diferencian con epsilon
+
+menos los siguientes:\vspace{0.4cm}
+
+q0 - q2 = a
+
+q0 - q3 = b
+
+q0 - q5 = a
+
+q1 - q4 = NO SE DIFERENCIAN
+
+q2 - q3 = a
+
+q2 - q5 = NO SE DIFERENCIAN
+
+q3 - q5 = a
+
+\vspace{0.7cm}\textbf{(d) [Bonus, 6pt]} Describa el lenguaje en e.q.s.a.e.\vspace{0.4cm}
+
+$\bullet$ La expresion regular (a+ba*b)(b+a(a+b))* se puede explicar como el string $"$a$"$, o todas las palabras
+
+que empiecen y terminen con b, que entremedio tengan 0 o mas a's. (ej: a)(ej2: baaaaab) y luego 
+
+opcionalmente 0 o mas veces la expresion b+a(a+b), que es una b, o una a seguida de una a o una b. 
+
+(ej3: b)(ej4: ab)
+
+\vspace{0.4cm}\textbf{2do Enunciado:} Considerando la siguiente expresión regular: a*(ab + $\epsilon$ + ba)a*. (15 pts)
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} Construya un AFND+$\epsilon$ equivalente, usando a lo más 4 estados. (10 pts)
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.39\linewidth]{afnd2mia.png.jpg}
+\end{figure}
+
+\vspace{0.7cm}\textbf{(b)} Describa el lenguaje en e.q.s.a.e. (6 pts)\vspace{0.4cm}
+
+$\bullet$ Son las palabras que empiezan y terminan con una cantidad cualquiera de a's, que entremendio pueden
+
+tener ab,ba, o no tener nada.
+
+\vspace{0.4cm}\textbf{3er Enunciado:} El propósito de esta pregunta es demostrar que si es que un lenguaje es regular, entonces
+
+existe un algoritmo para determinar acaso es exigente3. Lo haremos por
+partes (aunque si a alguien se le
+
+ocurre una aproximación más simple que se ahorre estos
+pasos, tiene puntaje completo y mis
+
+felicitaciones). Nótese que las partes son independientes,
+así que pueden hacer alguna sin tener las previas.\vspace{0.4cm}
+
+\vspace{0.4cm}\textbf{(a) [Bonus, 6pt]}\vspace{0.4cm} Describa un algoritmo \textit{suf} para obtener, a partir de un AFD \textit{M}, un AFD \textit{suf(M)} cuyo
+
+lenguaje sean todos los sufijos propios de palabras de \textit{L(M)}.\vspace{0.4cm}
+
+$\bullet$
+
+\vspace{0.7cm}\textbf{(b)} Suponiendo que disponemos de \textit{suf}, describa un algoritmo \textit{pref} que entregue, dado un AFD \textit{M}, un
+
+AFD \textit{pref(M)} cuyo lenguaje sean los prefijos propios de palabras de \textit{L(M)}. (5 pts)\vspace{0.4cm}
+
+$\bullet$ El procedimiento seria tomar el AFD y cambiar los estados del automata, el de aceptacion dejarlo como
+
+de negacion (procurar que el estado de llegada sea unico y no genere ciclos, si no que sea un nodo final
+
+o sin escapatoria o vuelta atras, una especie de basurero de aceptacion), y los de negacion dejarlos como
+
+de aceptacion a excepcion del basurero del automata si es que existe.
+
+\vspace{0.7cm}\textbf{(c)} Suponiendo que disponemos de \textit{suf} y de \textit{pref}, describa un algoritmo \textit{subp} que entregue, dado un AFD
+
+\textit{M}, un AFD \textit{subp(M)} cuyo lenguaje sean todas las subpalabras propias de palabras de \textit{L(M)}. (5 pts)\vspace{0.4cm}
+
+$\bullet$
+
+\vspace{0.7cm}\textbf{(d)} Suponiendo que disponemos de \textit{suf, pref y subp}, muestre que es posible construir un algoritmo que
+
+decida, dado un AFD, acaso su lenguaje es exigente.\vspace{0.4cm}
+
+$\bullet$
+
+\vspace{0.4cm}\textbf{4to Enunciado:} ¿Regular o no? Determine la respuesta en cada caso y demuéstrelo.
+
+\vspace{0.4cm}\textbf{(a)} $\textit{L}_1$ = \{w $\in$ \{a,b\}* : $|$w$|$ es par y la cantidad de a's en la primera mitad es igual a la cantidad de b's
+
+en la segunda \} (9 pts)\vspace{0.4cm}
+
+$\bullet$ No es regular, ya que para w demasiado largos, hay que saber la cantidad de a's y b's, siendo estas una
+
+cantidad arbitrariamente grande para un conjunto finito de estados ($a^n$$b^n$ esta dentro del lenguaje y por
+
+teorema de bombeo no es regular).
+
+\vspace{0.7cm}\textbf{(b)} $\textit{L}_2$ = \{w $\in$ \{a,b\}* : $|$w$|$ $\geq$ 6 y la cantidad de a en sus primeras 3 letras es igual a la cantidad de b en
+
+las últimas 3 \} (9 pts)\vspace{0.4cm}
+
+$\bullet$ Regular, porque solo se necesita saber el inicio y el final de w para llegar a un estado de aceptacion, con un AF de 7 nodos se puede hacer.
+
+-$>$ q0 -a-$>$ q1 -a-$>$ q2 -a-$>$ q3 -b-$>$ q4 -b-$>$ q5 -b-$>$ (q6)
+
+\hspace{4.8cm}$<$-a- \hspace{0.4cm} $<$-a- \hspace{0.4cm} $<$-a-
+
+\vspace{0.7cm}\textbf{(c)} $\textit{L}_3$ = \{w $\in$ \{0,1,2,3,4,5,6,7,8,9\}* : w es la edad, en horas, de algún humano vivo al momento de
+
+entregar la tarea \} (9 pts)\vspace{0.4cm}
+
+$\bullet$ No es regular ya que las horas en las que el humano entrega la tarea varia, es dinamica, obligando que
+
+este posible automata sea variable en sus estados viendo una fuente externa (en este caso las horas), cosa
+
+que un AFD no puede hacer. (En caso de que se este hablando de un rango de horas en las que un
+
+humano pueda estar vivo y yo haya entendido mal el problema, es cosa de crear un automata que acente
+
+los numeros del 1 hasta el 1069000 que son aproximadamente las horas maximas que un humano puede
+
+vivir y ahi si seria regular).
+
+\vspace{0.7cm}\textbf{(d)} $\textit{L}_4$ = \{w $\in$ \{a,b\}* : w = a$b^n$$a^m$ para 0 $\leq$ m $\leq$ n/2\} (9 pts)\vspace{0.4cm}
+
+ $\bullet$ Al igual que en $\textit{L}_1$, existe una dependencia de la cantidad de a's y de b's, cuya puede explotar hasta el
+
+infinito y la simple restriccion 0 $\leq$ m $\leq$ n/2 no puede encerrar, por ende $\textit{L}_4$ por
+
+teorema de bombeo tampoco es regular
+ 
+ \vspace{1.6cm} \tiny profe valore que lo hice en latex y deme decimas :( pipipi
+
+
+\end{document}

@@ -1,0 +1,131 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[activeacute,spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage{fullpage}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+
+\title{Tarea 4.1 TALF}
+\author{Gabriel Toro 202204557-4}
+\date{Noviembre 2024}
+
+\begin{document}
+
+\maketitle
+
+\textbf{1er Enunciado:} Construya una máquina de Turing estándar que, dado un input de la forma w\#n,
+
+donde w $\in$ \{a,b\}* y n $\geq$ 1 está escrito en unario, calcule f(w,n) = $|$w$|$$_a^ n$ (es decir, la cantidad de veces
+
+que w contiene n a's consecutivas. Por ejemplo, f(abba,1) = 2, f(abba,2) = 0, f(abbaab,2) = 1,
+
+f(abaaaa,3) = 2. Por lo tanto, en la cinta para esos inputs el resultado final tendría que ser 11, $\epsilon$ (o sea,
+
+sólo $\lozenge$'s), 1 y 11 respectivamente. (25 pts)\vspace{0.4cm}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{talf1.png}
+\end{figure}
+
+$\bullet$ Empezando en q0, marcamos con \$ (como un rombo pero distinto) para marcar el inicio, luego para poder contar las a's (direccion q2) nos movemos por el input y cuando encontramos una a la marcamos con X, luego buscamos el primer 1 que haya (hacia q3) y lo remplazamos con Y para luego devolvernos (q4) y marcar con Y la a, si es que quedan 1's por leer se sigue el loop descrito recien, con q5 nos devolvemos al inicio despues de encontrar una busqueda y marcamos con un 1 (despues esta sera la respuesta final), al terminar (estndo en q1 o q4) empezamos la limpieza del input hasta dejar solo los 1 de la respuesta.
+
+\vspace{0.4cm}\textbf{2do Enunciado:} Dada una palabra no nula w = $w_1$$w_2$...$w_n$, definiremos su ensanchamiento e(w) como
+
+e(w) = $w_1$$w_1$$w_2$$w_2$...$w_n$$w_n$. O sea: cada letra se duplica, de modo que e(a) = aa,
+e(aca) = aaccaa,
+
+e(hola) = hhoollaa, etcétera. Construya una máquina que decida el lenguaje
+
+\vspace{0.4cm}\hspace{3.0cm}\{w $\in$ \{a,b,c\}* : $\exists$u $\in$ $\{a,b,c\}^+$ tal que u $\prec$ w, e(u) $\prec$ w\}
+
+\vspace{0.4cm}donde el símbolo $\prec$ denota la relación de subpalabra (no necesariamente propia: e(u) = w
+estaría ok).
+
+Así que el lenguaje consiste en palabras que incluyen en alguna parte a una
+palabra y además a su versión
+
+ensanchada. Por ejemplo, aca no estaría, pero acbaccbba sí
+(pues contiene cb y también e(cb) = ccbb).
+
+Ojo que puede estar traslapadas: aabbb estaría en
+el lenguaje, pues contiene a ab y también
+
+e(ab) = aabb. (25 pts)
+
+{\footnotesize Esta no necesita ser estándar, pueden usar cualquiera de las extensiones que vimos en clases.}\vspace{0.4cm}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.70\linewidth]{talf2.png}
+\end{figure}
+
+$\bullet$ Esta MT no determinista acepta las palabas generadas mas cortas posibles (de largo 2) ya que todas
+
+las palabras w = $w_1$$w_2$...$w_n$ con n $\geq$ 1 tienen incluido a las palabras w con n = 0, asi que si
+
+cumplen esta condicion minima, estan dentro del lenguaje.
+
+Ejemplo: $w_1$ = acbab, $w_2$ = cb, $w_2$ esta dentro de $w_1$
+
+$\bullet$ En caso de que las palabras de largo 1 cuenten como candidatas a ensancharse, bastaria con aceptar
+
+en q4 y borrar de q5 en adelante.
+
+\vspace{0.4cm}\textbf{3er Enunciado:} ¿Decidible o no? Para cada problema, determine acaso es decidible, y demuestre que
+
+su respuesta es correcta. (30 pts)\vspace{0.4cm}
+
+\vspace{0.4cm}\textbf{(a)} Diremos que una máquina de Turing estándar es exigente si, para cualquier palabra que acepta, no
+
+ acepta ninguna de sus subpalabras. El problema: dada una MT, determinar acaso es exigente.\vspace{0.4cm}
+
+ $\bullet$ Indecidible, ya que para saber si una MT es exigente, no debe aceptar ninguna subcadena aceptada
+ 
+ por M, osea, si M acepta w, se debe verificar si se acepta algun v $\subseteq$ w, generando todas las subcadenas
+ 
+ de w, y verificando si M acepta alguna de esas subpalabras, a lo cual esto ultimo se puede traducir al
+ 
+ problema del vacio L(M$'$) = $\varnothing$ para la aceptacion, el cual es indecidible y por ende la MT del ejercico
+ 
+ tambien.
+
+\vspace{0.4cm}\textbf{(b)} Dados una máquina de Turing M y un símbolo cualquiera 
+$\alpha$ $\neq$ $\lozenge$, determinar acaso al
+ejecutar la
+
+máquina (partiendo con cinta vacía) en algún momento la máquina escribirá $\alpha$ en la cinta.\vspace{0.4cm}
+
+$\bullet$ Indecidible, si se quiere saber cuando se escribia el simbolo $\alpha$ en la cinta $\neq$ $\lozenge$, se puede transformar a
+
+un tipo de problema de detencion M$'$ el cual escribe $\alpha$, pero para saber si lo escribe, equivale decir si M$'$
+
+se detiene. Esto es exactamente el problema de la detención, que es indecidible.
+
+\vspace{0.4cm}\textbf{(c)} Dados una máquina de Turing M, determinar acaso al ejecutar la máquina (partiendo con cinta vacía)
+
+en algún momento se escribirá en la cinta algún símbolo $\alpha$ $\neq$ $\lozenge$.\vspace{0.4cm}
+
+$\bullet$ Decidible, ya que como $\alpha$ puede ser cualquier valor $\neq$ $\lozenge$, es necesario ver solamente si la MT tiene
+
+alguna transicion del tipo algo,algun $\alpha$,Direccion y este aceptara.
+
+\vspace{2.0cm}\textbf{4to Enunciado:} LA PREGUNTA 4 SE PUBLICARÁ DESPUÉS, DE MANERA INDEPENDIENTE,
+
+Y SU FECHA DE ENTREGA SERÁ DISTINTA (POSTERIOR AL C3). (25 pts)
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.25\linewidth]{ola.png}
+\end{figure}
+
+\end{document} 

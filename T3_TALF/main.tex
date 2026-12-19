@@ -1,0 +1,310 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[activeacute,spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage{fullpage}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+
+\title{Tarea 3 TALF}
+\author{Gabriel Toro 202204557-4}
+\date{Octubre 2024}
+
+\begin{document}
+
+\maketitle
+
+\textbf{1er Enunciado:} Consideremos el alfabeto $\Sigma$ = \{0, 1, 2, 3, \#\}, y el lenguaje formado por todas las 
+
+palabras de la forma u\#v, donde u,v $\in$ $\{0, 1, 2, 3\}^+$ son dos palabras tales que v contiene alguna
+
+subpalabra que suma lo mismo que lo que suma u. Por ejemplo, 23\#021101121301
+está en el lenguaje,
+
+pues la segunda parte contiene 21101, que suma 5, y esa es la suma de la primera parte. 23\#31331 en
+
+cambio no estaría, pues ninguna subpalabra de la segunda parte suma 5.\vspace{0.5cm}
+
+Construya un autómata de pila que reconozca este lenguaje. (13 pts)\vspace{0.5cm}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{talf1.png}
+\end{figure}
+
+
+\vspace{0.4cm}\textbf{2do Enunciado:} Considere la gramática, de variable inicial S: (30 pts)\vspace{0.4cm}
+
+\hspace{6cm}S $\shortrightarrow$ ZSb $|$ ZZTab $|$ Xb $|$ T
+
+\hspace{6cm}T $\shortrightarrow$ Xa $|$ $\epsilon$
+
+\hspace{6cm}U $\shortrightarrow$ YUY
+
+\hspace{6cm}V $\shortrightarrow$ XabTc
+
+\hspace{6cm}W $\shortrightarrow$ b $|$ aY $|$ YZ
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ ZUT
+
+\hspace{6cm}Y $\shortrightarrow$ Uc $|$ cU $|$ $\epsilon$
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ Yb $|$ WY
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} Elimine producciones nulas (e inutiles).
+
+$\bullet$ Eliminamos V al ser completamente inutil y U al ser redundantemente inutil.
+
+$\bullet$ Eliminamos T $\shortrightarrow$ $\epsilon$ y Y $\shortrightarrow$ $\epsilon$ al tener directamente $\epsilon$, anu = \{T, Y\}.
+
+$\bullet$ Está S $\shortrightarrow$ ZZTab, T $\in$ Anu $\Rightarrow$ agrego S $\shortrightarrow$ ZZab, anu = \{T, Y, S\}.
+
+$\bullet$ Creamos S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+$\bullet$ Está S $\shortrightarrow$ ZSb, S $\in$ Anu $\Rightarrow$ agrego S $\shortrightarrow$ Zb.
+
+$\bullet$ Está W $\shortrightarrow$ aY, Y $\in$ Anu $\Rightarrow$ agrego W $\shortrightarrow$ a.
+
+$\bullet$ Está W $\shortrightarrow$ YZ, Y $\in$ Anu $\Rightarrow$ agrego W $\shortrightarrow$ Z.
+
+$\bullet$ Está X $\shortrightarrow$ ZT, T $\in$ Anu $\Rightarrow$ agrego X $\shortrightarrow$ Z.
+
+$\bullet$ Está Z $\shortrightarrow$ Yb, Y $\in$ Anu $\Rightarrow$ agrego Z $\shortrightarrow$ b.
+
+$\bullet$ Está Z $\shortrightarrow$ WY, Y $\in$ Anu $\Rightarrow$ agrego Z $\shortrightarrow$ W.
+
+\vspace{0.2cm}Como queda:
+
+\hspace{6cm}S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+\hspace{6cm}S $\shortrightarrow$ ZSb $|$ ZZTab $|$ Xb $|$ T $|$ ZZab $|$ Zb
+
+\hspace{6cm}T $\shortrightarrow$ Xa
+
+\hspace{6cm}W $\shortrightarrow$ b $|$ a $|$ Z
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ Z
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ b $|$ W
+
+\vspace{0.4cm}\textbf{(b)}\vspace{0.4cm} Elimine producciones unitarias.
+
+$\bullet$ Como S $\shortrightarrow$* T, se agrega 
+S $\shortrightarrow$ Xa.
+
+$\bullet$ Como W $\shortrightarrow$* Z, se agrega
+W $\shortrightarrow$ W.
+
+$\bullet$ Como X $\shortrightarrow$* Z, se agregan 
+X $\shortrightarrow$ a, 
+X $\shortrightarrow$ b,
+X $\shortrightarrow$ W. 
+
+\vspace{0.2cm}Como queda:
+
+\hspace{6cm}S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+\hspace{6cm}S $\shortrightarrow$ ZSb $|$ ZZTab $|$ Xb $|$ Xa $|$ ZZab $|$ Zb
+
+\hspace{6cm}T $\shortrightarrow$ Xa
+
+\hspace{6cm}W $\shortrightarrow$ a $|$ b $|$ W
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ a $|$ b $|$ W
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ b $|$ W
+
+\vspace{0.4cm}\textbf{(c)}\vspace{0.4cm} Elimine variables redundantes. 
+
+$\bullet$ W = Z entonces se elimina 1 (W)
+
+\vspace{0.2cm}Como queda:
+
+\hspace{6cm}S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+\hspace{6cm}S $\shortrightarrow$ ZSb $|$ ZZTab $|$ Xb $|$ Xa $|$ ZZab $|$ Zb
+
+\hspace{6cm}T $\shortrightarrow$ Xa
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ a $|$ b
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ b
+
+\vspace{0.4cm}\textbf{(d)}\vspace{0.4cm} Elimine variables inútiles.
+
+$\bullet$ Hecho al inicio.
+
+\vspace{0.4cm}\textbf{(e)}\vspace{0.4cm} Pase la gramática a forma normal de Chomsky.
+
+$\bullet$ S $\shortrightarrow$ ZSb = S $\shortrightarrow$ ZSB
+
+$\bullet$ S $\shortrightarrow$ ZZXaab = S $\shortrightarrow$ ZZXAAB
+
+$\bullet$ S $\shortrightarrow$ Xb = S $\shortrightarrow$ XB
+
+$\bullet$ S $\shortrightarrow$ Xa = S $\shortrightarrow$ XA
+
+$\bullet$ S $\shortrightarrow$ ZZab = S $\shortrightarrow$ ZZAB
+
+$\bullet$ S $\shortrightarrow$ Zb = S $\shortrightarrow$ ZB
+
+$\bullet$ T $\shortrightarrow$ Xa = T $\shortrightarrow$ XA
+
+$\bullet$ A $\shortrightarrow$ a
+
+$\bullet$ B $\shortrightarrow$ b
+
+\vspace{0.2cm}Como queda:
+
+\hspace{6cm}S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+\hspace{6cm}S $\shortrightarrow$ ZSb $|$ ZZTab $|$ Xb $|$ Xa $|$ ZZab $|$ Zb
+
+\hspace{6cm}T $\shortrightarrow$ XA
+
+\hspace{6cm}A $\shortrightarrow$ a
+
+\hspace{6cm}B $\shortrightarrow$ b
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ a $|$ b
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ b
+
+$\bullet$ S $\shortrightarrow$ Z$\textit{V}_1$
+
+$\bullet$ $\textit{V}_1$ $\shortrightarrow$ SB
+
+$\bullet$ S $\shortrightarrow$ Z$\textit{V}_2$
+
+$\bullet$ $\textit{V}_2$ $\shortrightarrow$ Z$\textit{V}_3$
+
+$\bullet$ $\textit{V}_3$ $\shortrightarrow$ X$\textit{V}_4$
+
+$\bullet$ $\textit{V}_4$ $\shortrightarrow$ A$\textit{V}_5$
+
+$\bullet$ $\textit{V}_5$ $\shortrightarrow$ AB
+
+$\bullet$ S $\shortrightarrow$ XB
+
+$\bullet$ S $\shortrightarrow$ XA
+
+$\bullet$ S $\shortrightarrow$ Z$\textit{V}_6$
+
+$\bullet$ $\textit{V}_6$ $\shortrightarrow$ Z$\textit{V}_5$
+
+$\bullet$ S $\shortrightarrow$ ZB
+
+$\bullet$ A $\shortrightarrow$ a
+
+$\bullet$ B $\shortrightarrow$ b
+
+\vspace{0.2cm}Como queda:
+
+\hspace{6cm}S0 $\shortrightarrow$ S $|$ $\epsilon$
+
+\hspace{6cm}S $\shortrightarrow$ Z$\textit{V}_1$ $|$ Z$\textit{V}_2$ $|$ XB $|$ XA $|$ Z$\textit{V}_6$ $|$ ZB
+
+\hspace{6cm}$\textit{V}_1$ $\shortrightarrow$ SB
+
+\hspace{6cm}$\textit{V}_2$ $\shortrightarrow$ Z$\textit{V}_3$
+
+\hspace{6cm}$\textit{V}_3$ $\shortrightarrow$ X$\textit{V}_4$
+
+\hspace{6cm}$\textit{V}_4$ $\shortrightarrow$ A$\textit{V}_5$
+
+\hspace{6cm}$\textit{V}_5$ $\shortrightarrow$ AB
+
+\hspace{6cm}$\textit{V}_6$ $\shortrightarrow$ SB
+
+\hspace{6cm}T $\shortrightarrow$ XA
+
+\hspace{6cm}X $\shortrightarrow$ ZT $|$ a $|$ b
+
+\hspace{6cm}Z $\shortrightarrow$ a $|$ b
+
+\hspace{6cm}A $\shortrightarrow$ a
+
+\hspace{6cm}B $\shortrightarrow$ b
+
+\vspace{0.4cm}\textbf{(f)}\vspace{0.4cm} Describa el lenguaje generado en e.q.s.a.e.
+
+$\bullet$ Todas las palabras posibles (a+b)*
+
+\vspace{0.4cm}\textbf{3er Enunciado:} Considere la gramática de variable inicial S definida por (30 pts)\vspace{0.4cm}
+
+\hspace{6cm}S $\shortrightarrow$ AW $|$ VU $|$ BU
+
+\hspace{6cm}X $\shortrightarrow$ VU $|$ BU
+
+\hspace{6cm}U $\shortrightarrow$ a $|$ b
+
+\hspace{6cm}V $\shortrightarrow$ BX
+
+\hspace{6cm}W $\shortrightarrow$ SU
+
+\hspace{6cm}A $\shortrightarrow$ a
+
+\hspace{6cm}B $\shortrightarrow$ b
+
+\vspace{0.4cm}Use el algoritmo CYK para determinar acaso las palabras abba y abbaab pertenecen al lenguaje
+generado.\vspace{0.4cm}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{talf3.jpg}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{talf31.jpg}
+\end{figure}
+
+$\bullet$ Por ende, ambas palabras pertenecen al lenguaje.
+
+\vspace{6.9cm}\textbf{4to Enunciado:} Considere la gramática G de variable inicial S definida por (11 pts)\vspace{0.5cm}
+
+\hspace{6cm}S $\shortrightarrow$ XS $|$ SX $|$ $\epsilon$
+
+\hspace{6cm}X $\shortrightarrow$ aX $|$ bS
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} Muestre que G es ambigua.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{talf4.jpg}
+\end{figure}
+
+\vspace{0.4cm}\textbf{(b)}\vspace{0.4cm} Describa L(G) en e.q.s.a.e.
+
+$\bullet$ Todas las palabras que terminen con b, incluyendo $\epsilon$
+
+\vspace{0.4cm}\textbf{(c)}\vspace{0.4cm} Escriba una gramática no ambigua que genere L(G).
+
+\hspace{6cm}S $\shortrightarrow$ Ab $|$ b $|$ $\epsilon$
+
+\hspace{6cm}A $\shortrightarrow$ Aa $|$ Ab $|$ a $|$ b
+
+\vspace{0.4cm}\textbf{5to Enunciado:} ¿Contexto libre o no? Determine la respuesta en cada caso y demuéstrelo. (32 pts)
+
+\vspace{0.4cm}\textbf{(a)}\vspace{0.4cm} $\textit{L}_1$ = \{w $\in$ \{a,b\}* : w = $a^m$$b^n$$a^p$, para n,m,p $\geq$ 0 tales que  nmp $\geq$ $n^2$\}.
+
+
+\vspace{0.4cm}\textbf{(b)}\vspace{0.4cm} $\textit{L}_2$ = \{w $\in$ \{a,b\}* : w = $a^m$$b^n$$a^p$, para n,m,p $\geq$ 0 tales que  nmp es multiplo de 3\}.
+
+
+\vspace{0.4cm}\textbf{(c)}\vspace{0.4cm} $\textit{L}_3$ = \{w $\in$ \{a,b,c\}* : $|$w$|$$_a$ $\leq$ 2$|$w$|$$_b$ $\leq$ 3$|$w$|$$_c$\}.
+
+$\bullet$ Si es de contexto libre
+
+\vspace{0.4cm}\textbf{(d)}\vspace{0.4cm} $\textit{L}_4$ = \{w $\in$ \{a,b\}* : w = a$b^n$$a^m$, para 0 $\leq$ m $\leq$ n/2\}
+
+
+\end{document}

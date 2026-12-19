@@ -1,0 +1,90 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[activeacute,spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage{fullpage}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+
+\title{Tarea 4.2 TALF}
+\author{Gabriel Toro 202204557-4}
+\date{Diciembre 2024}
+
+\begin{document}
+
+\maketitle
+
+\textbf{4to Enunciado:} Se acerca la Navidad. Y claro, todo el mundo sabe que es lógicamente imposible que
+
+en esa fecha un viejo de rojo cargue un trineo para salir a dar una vuelta por el mundo repartiendo
+
+regalos. Obviamente, no basta con una vuelta. El Viejito necesita hacer varios viajes, porque los renos,
+
+por mágicos que sean, no pueden acarrear un peso ilimitado. De hecho, el Comité por los Derechos de
+
+los Renos ha exigido un tope para el peso que se carga en el trineo, y San Nicolás está preocupado porque
+
+la lista de regalos es larga y algunos pesan bastante. Si la cantidad de viajes es muy grande, puede que
+
+la noche se le haga corta. Para ser más concretos: dada una lista de N regalos, cada uno con un peso pi,
+
+y una capacidad P del trineo en cada viaje, queremos determinar acaso V viajes son suficientes para
+
+repartirlos sin que Rudolf encabece una rebelión. El duende a cargo del problema lleva días tratando
+
+de encontrar un algoritmo eficiente. Demuestre que se va a necesitar algo de magia, porque el problema
+
+es \textbf{NP}-completo. (25 pts)\vspace{0.2cm}
+
+{\scriptsize Nota: recuerde que para demostrar \textbf{NP}-completitud hay que hacer dos cosas: una fácil, que es demostrar que el problema está en
+
+\textbf{NP} (que hay que hacerla, aunque sea sencilla), y la otra, por lo general más difícil, que es demostrar que algún problema
+
+\textbf{NP}-completo se reduce al nuestro.}\vspace{0.5cm}
+
+$\bullet$ Para poder demostrar \textbf{NP}-completitud se deben demostrar 2 cosas en conjunto, primero que sea \textbf{NP},
+
+y segundo que sea \textbf{NP}-duro.\vspace{0.2cm}
+
+Para demostrar que esta en \textbf{NP}: se necesita un certificado que permita verificarlo, y en este caso, como
+
+siempre, es la solucion, la cual seria un conjunto A $\subset$ \{1,...,N\} siendo N la lista de regalos, y la verificacion
+
+seria calcular los $V_1$ sub-conjuntos $\sum_{i}$pi con i $\in$ A, en los cuales todos los $\sum_{i}$pi sean $\leq$ a P y $V_1$ $\leq$ V.
+
+(Osea un conjunto de viajes menores al entregado, en los cuales los regalos no superen la capacidad en
+
+ninguno de los viajes).\vspace{0.2cm}
+
+Para demostrar que es \textbf{NP}-duro: Podemos reducir nuestro problema a uno conocido que se sepa que
+
+sea \textbf{NP}-completo, en este caso podria ser \textbf{PARTITION} (ese usare yo), ya que este problema pregunta
+
+lo siguiente: dada una colección de números naturales $a_1$,...,$a_n$, ¿se pueden separar en dos subconjuntos
+
+que sumen lo mismo?, y pues en este caso estamos buscando algo parecido, separar en V subconjuntos
+
+nuestros "numeros" (regalos no mayores a un peso P), lo cual seria repetir \textbf{PARTITION} unas V-1 veces
+
+con un umbral limite de P, ya que \textbf{PARTITION} al fin y al cabo es una comparacion, si se hace V-1
+
+veces habra contemplado con V subconjuntos, esto si es que es posible hacerlo en V-1 veces el comite de
+
+renos aceptarian los viajes, si no, todos recibirian carbon este año y los niños lloraran mucho.\vspace{0.2cm}
+
+Como \textbf{PARTITION} es \textbf{NP}-completo, nuestro problema también. \textbf{FELIZ NAVIDAD PROFE}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.24\linewidth]{santa.png}
+\end{figure}
+
+\end{document} 
